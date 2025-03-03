@@ -45,8 +45,7 @@ To do it the easy way, run
 ./parallel_build.csh -mil
 ```
 
-### For more control in the build process
-#### The harder way
+### For more control: the harder way
 To do it the hard way, get a terminal on such a compute node with
 ```
 salloc -A s1460 --nodes=1 --constraint=mil --qos=debug -t 60
