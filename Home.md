@@ -44,7 +44,7 @@ This checks out all the repositories at the branches/tags in `components.yaml`. 
 ## Building the code
 You must build the code on a compute node of the same architecture where the model will run. For this example we will be building and running on **AMD Milan** nodes.
 
-### The easy way
+### The easy way:
 To do it the easy way, run
 ```
 ./parallel_build.csh -mil
@@ -52,7 +52,7 @@ To do it the easy way, run
 
 ### Interactively:
 
-There are two options for mode interactive control of the build process, both require logging into a terminal on a compute node in an interactive SLURM session. We do this with
+There are several options for interactive control of the build process. All require logging into a terminal on a compute node in an interactive SLURM session. Two interactive build procedures are shown here. To enter an interactive session, execute
 ```
 salloc -A s1460 --nodes=1 --constraint=mil --qos=debug -t 60
 ```
@@ -60,14 +60,15 @@ This gets you a terminal on a Milan node under the `debug` queue, which is prett
 
 Extra details: The `-t 60` command is optional for `--qos=debug` which defaults to and is capped at an hour. The `-A s1460` command is also optional assuming you've run something before. You must, of course, be on the `s1460` compute code use this account. If not, substitute your account charge code.
 
-Once you get on a compute node, go to the folder where you checked out the source tree, and just to be safe create a clean environment as follows:
+Once you get on a compute node, go to the folder where you checked out the source tree, and execute the following:
 ```
-module purge
 cd @env
-source g5_modules.sh
-cd ..
 ```
-Now you're ready to build. Since you're already on a compute node, no need to submit a parallel build job. Instead, issue the following commands in order:
+to enter the build environment for GEOS.
+
+Now you're ready to build. Since you're already on a compute node, no need to submit a parallel build job. 
+
+METHOD 1: From @env, issue the following commands in order:
 ```
 mkdir build
 cd build
