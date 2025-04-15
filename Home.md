@@ -77,9 +77,36 @@ make -j install
 ```
 This builds the model into `../install`, specifically the GEOS GCM executable is `../install/bin/GEOSgcm.x`.
 
-**Important:** When you run `gcm_setup` to set up a new run, this executable is copied over to the run directory. As a result, if you want to fix something in code and recompile, the changes will not be seen in your run unless you copy over the executable again. Therefore, I often symlink `install/bin/GEOSgcm.x` from my run directory.
+To recompile the model after code updates, simply reenter @env and run
+```
+make -j install
+```
+
+METHOD 2: Also from @env, for the initial build, execute the following command:
+```
+./build.csh -no-tar -esmadir /path/to/top/of/GEOSgcm 2>&1 | tee build.log
+```
+(The option '-no-tar' disables creating a source tarball. This is at the user's discretion)
+Executing this command creates the build and installation directories in the 'esmadir'
+
+To recompile after code updates, use:
+```
+./build.csh -nocmake -no-tar -esmadir /path/to/top/of/GEOSgcm 2>&1 | tee build.log
+```
+and type 'n' at the prompt
+'''
+Previous build detected - Do you want to clean?
+(c)     clean: Removes build and install directories, and rebuilds
+(n)  no clean
+
+  Note: if you have changed MAPL, we recommend doing a clean for safety's sake
+
+Select (c,n) <<c>>
+'''
 
 # Setting up a run
+
+**Important:** When you run `gcm_setup` to set up a new run, this executable is copied over to the run directory. As a result, if you want to fix something in code and recompile, the changes will not be seen in your run unless you copy over the executable again. Therefore, it is useful to create a symlink to `install/bin/GEOSgcm.x` from the run directory.
 
 ## Use `gcm_setup` to install the model somewhere
 Go into `install/bin` and execute `./gcm_setup`.
