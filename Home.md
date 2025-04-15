@@ -1,4 +1,9 @@
 # Checking out and building the model
+
+This document describes how to download, compile and run the Radiatively Relevant Gases (RRG) gridded component as part of the NASA GEOS-ESM.
+RRG was designed to enable efficient decomposition of gases into sub-components. This enables tracking the abundance and impacts of gases from specific sources or with specific behaviors.
+The motivation was the need to make sector-specific analyses of the cycling of CO2 and CH4 (and by association in the carbon cycle, CO). RRG was designed for computational efficiency and ease of use.
+
 ## Checking out GEOS
 Much of this is already documented in the
 * [GEOSgcm README](https://github.com/GEOS-ESM/GEOSgcm?tab=readme-ov-file)
@@ -34,7 +39,7 @@ Now issue the folling command at the commandline:
 ```
 mepo clone
 ``` 
-This checks out all the repositories at the branches/tags in `components.yaml`.
+This checks out all the repositories at the branches/tags in `components.yaml`. It must be exectued on a login node or equivalent with visibilit to Github, and will take some time.
 
 ## Building the code
 You must build the code on a compute node of the same architecture where the model will run. For this example we will be building and running on **AMD Milan** nodes.
@@ -45,8 +50,9 @@ To do it the easy way, run
 ./parallel_build.csh -mil
 ```
 
-### For more control: the harder way
-To do it the hard way, get a terminal on such a compute node with
+### Interactively:
+
+There are two options for mode interactive control of the build process, both require logging into a terminal on a compute node in an interactive SLURM session. We do this with
 ```
 salloc -A s1460 --nodes=1 --constraint=mil --qos=debug -t 60
 ```
