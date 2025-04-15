@@ -94,7 +94,7 @@ To recompile after code updates, use:
 ./build.csh -nocmake -no-tar -esmadir /path/to/top/of/GEOSgcm 2>&1 | tee build.log
 ```
 and type 'n' at the prompt
-'''
+```
 Previous build detected - Do you want to clean?
 (c)     clean: Removes build and install directories, and rebuilds
 (n)  no clean
@@ -102,7 +102,7 @@ Previous build detected - Do you want to clean?
   Note: if you have changed MAPL, we recommend doing a clean for safety's sake
 
 Select (c,n) <<c>>
-'''
+```
 
 # Setting up a run
 
