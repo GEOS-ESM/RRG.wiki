@@ -1,3 +1,5 @@
+Run Config `https://github.com/GEOS-ESM/RRG/wiki/Run-Configuration`
+
 # Checking out and building the model
 
 This document describes how to download, compile and run the Radiatively Relevant Gases (RRG) gridded component as part of the NASA GEOS-ESM.
