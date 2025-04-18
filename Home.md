@@ -1,4 +1,4 @@
-Run Config `https://github.com/GEOS-ESM/RRG/wiki/Run-Configuration`
+[Run Configuration](https://github.com/GEOS-ESM/RRG/wiki/Run-Configuration)
 
 # Checking out and building the model
 
